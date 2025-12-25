@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>website belajar javaScript by irfan modder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4a6fa5 0%, #2c3e50 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .level-indicator {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .level {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 0 5px 10px;
+            font-size: 0.9rem;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        @media (min-width: 768px) {
+            .content-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+        
+        .main-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+        }
+        
+        .sidebar {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a6fa5;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        .note-box {
+            background-color: #e8f4fc;
+            border-left: 4px solid #4a6fa5;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .code-box {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        .copy-btn {
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .copy-btn:hover {
+            background-color: #3a5a80;
+        }
+        
+        .code-box pre {
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+        
+        .code-box code {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+        }
+        
+        .topic-list {
+            list-style-type: none;
+        }
+        
+        .topic-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .topic-list i {
+            color: #4a6fa5;
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .progress-section {
+            margin-top: 30px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #4a6fa5, #3498db);
+            width: 10%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .practice-box {
+            background-color: #e8f7ef;
+            border-left: 4px solid #27ae60;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .practice-box h4 {
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+        
+        .exercise {
+            background-color: #f8f9fa;
+            border: 1px dashed #bdc3c7;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .exercise h4 {
+            color: #e67e22;
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #4a6fa5;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #3a5a80;
+        }
+        
+        .interactive-box {
+            background-color: #fff9e6;
+            border: 1px solid #f1c40f;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .interactive-box h4 {
+            color: #d35400;
+            margin-bottom: 15px;
+        }
+        
+        .output-box {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            min-height: 50px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .toggle-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin: 5px;
+        }
+        
+        .toggle-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .tip-box {
+            background-color: #fef9e7;
+            border: 1px solid #f7dc6f;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-content, .sidebar {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>tutorial belajar javascript</h1>
+            <p>belajar javascript dari dasar sampe kamu mahir dan disclamer saya membuat website ini murni untuk mengajarkan anda javascript (:</p>
+            <div class="level-indicator">
+                <div class="level">pemula</div>
+                <div class="level">medium</div>
+                <div class="level">hard</div>
+                <div class="level">profisional</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content-grid">
+            <main class="main-content">
+                <section id="pengenalan">
+                    <h2>pengenalan javascript</h2>
+                    <p>javascript adalah bahasa pemrograman yang digunakan untuk membuat halaman web interaktif. awalnya dibuat untuk "menghidupkan" halaman web, sekarang javascript bisa digunakan di server, mobile, desktop, dan iot</p>
+                    
+                    <div class="note-box">
+                        <p><strong>catatan:</strong> javascript berbeda dengan java. javascript dibuat dalam 10 hari pada tahun 1995 oleh brendan eich untuk netscape navigator.</p>
+                    </div>
+                    
+                    <h3>cara memasang javascript di dashboard website</h3>
+                    <p>javascript bisa ditambahkan ke dashboard websiye dengan dua cara:</p>
+                    
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span>contoh kode: memasang javascript</span>
+                            <button class="copy-btn" onclick="copyCode(this)">salin kode</button>
+                        </div>
+                        <pre><code>&lt;!-- cara 1: internal javascript --&gt;
+&lt;script&gt;
+    // kode javascript langsung di halaman html
+    console.log("halo dunia!");
+&lt;/script&gt;
+
+&lt;!-- cara 2: eksternal javascript --&gt;
+&lt;script src="script.js"&gt;&lt;/script&gt;
+</code></pre>
+                    </div>
+                </section>
+                
+                <section id="dasar">
+                    <h2>dasar-dasar javascript</h2>
+                    
+                    <h3>variabel dan tipe data</h3>
+                    <p>variabel digunakan untuk menyimpan data. di javascript modern, kita punya 3 cara mendeklarasikan variabel:</p>
+                    
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span>contoh kode: variabel dan tipe data</span>
+                            <button class="copy-btn" onclick="copyCode(this)">salin kode</button>
+                        </div>
+                        <pre><code>// deklarasi variabel
+let nama = "budi";      // bisa diubah
+const umur = 25;        // tidak bisa diubah
+var kota = "jakarta";   // cara lama
+
+// tipe data dasar
+let string = "teks";
+let number = 123;
+let boolean = true;
+let array = [1, 2, 3];
+let object = {nama: "budi", umur: 25};
+let kosong = null;
+let tidakTerdefinisi = undefined;
+
+console.log(typeof nama); // "string"
+console.log(typeof umur); // "nomor"</code></pre>
+                    </div>
+                    
+                    <div class="practice-box">
+                        <h4>coba sendiri bro</h4>
+                        <p>ubah nilai variabel di bawah dan lihat hasilnya:</p>
+                        <div class="interactive-box">
+                            <div class="code-box" style="margin: 10px 0; background-color: #34495e;">
+                                <pre><code id="var-code">let nama = "budi";
+let umur = 25;
+let salam = "halo " + nama + ", umur kamu " + umur;</code></pre>
+                            </div>
+                            <div>
+                                <button class="toggle-btn" onclick="updateVariable('nama', 'ani')">ubah nama jadi "ani"</button>
+                                <button class="toggle-btn" onclick="updateVariable('umur', 30)">ubah umur jadi 30</button>
+                                <button class="toggle-btn" onclick="updateVariable('nama', 'rudi')">ubah nama jadi "rudi"</button>
+                            </div>
+                            <div class="output-box" id="var-output">halo budi, umur kamu 25</div>
+                        </div>
+                    </div>
+                    
+                    <h3>operator</h3>
+                    <p>operator digunakan untuk melakukan operasi pada variabel dan nilai:</p>
+                    
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span>contoh kode: operator</span>
+                            <button class="copy-btn" onclick="copyCode(this)">salin kode</button>
+                        </div>
+<pre><code>// operator aritmatika
+let a = 10 + 5;    // penjumlahan: 15
+let b = 10 - 5;    // pengurangan: 5
+let c = 10 * 5;    // perkalian: 50
+let d = 10 / 5;    // pembagian: 2
+let e = 10 % 3;    // sisa bagi: 1
+
+// operator perbandingan
+console.log(10 == 10);   // true
+console.log(10 == '10'); // true (hanya nilai)
+console.log(10 === '10'); // false (nilai dan tipe)
+console.log(10 != 5);    // true
+console.log(10 > 5);     // true
+console.log(10 <= 10);   // true
+
+// operator logika
+console.log(true && false); // AND: false
+console.log(true || false); // OR: true
+console.log(!true);         // NOT: false</code></pre>
+                    </div>
+                    
+                    <div class="exercise">
+                        <h4>latihan: operator</h4>
+                        <p>apa hasil dari <code>let hasil = (10 + 5) * 2 / 3;</code> ?</p>
+                        <button class="btn" onclick="showAnswer(1)">lihat jawaban</button>
+                        <div id="answer-1" style="display:none; margin-top:10px; padding:10px; background-color:#e8f4fc; border-radius:5px;">
+                            <p><strong>jawaban:</strong> 10</p>
+                            <p><strong>penjelasan:</strong> (10+5)=15, 15×2=30, 30÷3=10. operator perkalian dan pembagian memiliki prioritas yang sama, dikerjakan dari kiri ke kanan</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="kontrol">
+                    <h2>struktur kontrol</h2>
+                    
+                    <h3>percabangan (if/else)</h3>
+                    <p>digunakan untuk mengambil keputusan dalam kode:</p>
+                    
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span>contoh kode: percabangan</span>
+                            <button class="copy-btn" onclick="copyCode(this)">salin kode</button>
+                        </div>
+<pre><code>let nilai = 85;
+
+if (nilai >= 90) {
+    console.log("nilai: a");
+} else if (nilai >= 80) {
+    console.log("nilai: b");
+} else if (nilai >= 70) {
+    console.log("nilai: c");
+} else {
+    console.log("nilai: d");
+}
+
+// ternary operator (if/else singkat)
+let status = (nilai >= 75) ? "lulus" : "tidak lulus";
+console.log(status);</code></pre>
+                    </div>
+                    
+                    <h3>perulangan (loop)</h3>
+                    <p>digunakan untuk menjalankan kode berulang kali:</p>
+                    
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span>contoh kode: perulangan</span>
+                            <button class="copy-btn" onclick="copyCode(this)">salin kode</button>
+                        </div>
+<pre><code>// looping system
+for (let i = 0; i < 5; i++) {
+    console.log("perulangan ke-" + i);
+}
+
+// while loop
+let counter = 0;
+while (counter < 3) {
+    console.log("counter: " + counter);
+    counter++;
+}
+
+// for of loop (untuk array)
+let buah = ["apel", "mangga", "pisang"];
+for (let item of buah) {
+    console.log(item);
+}</code></pre>
+                    </div>
+                    
+                    <div class="interactive-box">
+                        <h4>coba loop interaktif</h4>
+                        <p>atur jumlah perulangan:</p>
+                        <input type="range" id="loop-range" min="1" max="10" value="5" style="width:100%; margin:10px 0;">
+                        <div style="display:flex; justify-content:space-between;">
+                            <span>1</span>
+                            <span id="loop-value">5</span>
+                            <span>10</span>
+                        </div>
+                        <button class="btn" onclick="runLoop()">jalankan loop</button>
+                        <div class="output-box" id="loop-output">hasil akan muncul di sini</div>
+                    </div>
+                </section>
+                
+                <section id="fungsi">
+                    <h2>fungsi</h2>
+                    <p>fungsi adalah blok kode yang bisa dipanggil berulang kali:</p>
+                    
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span>contoh kode: fungsi</span>
+                            <button class="copy-btn" onclick="copyCode(this)">salin kode</button>
+                        </div>
+<pre><code>// deklarasi fungsi
+function sapa(nama) {
+    return "halo, " + nama + "!";
+}
+
+// fungsi ekspresi
+const tambah = function(a, b) {
+    return a + b;
+};
+
+// arrow function (es6)
+const kali = (a, b) => a * b;
+
+// pemanggilan fungsi
+console.log(sapa("budi")); // "halo, budi!"
+console.log(tambah(5, 3)); // 8
+console.log(kali(4, 2));   // 8
+
+// fungsi dengan parameter default
+function pangkat(angka, eksponen = 2) {
+    return Math.pow(angka, eksponen);
+}
+console.log(pangkat(5));    // 25
+console.log(pangkat(5, 3)); // 125</code></pre>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <p><strong>tip:</strong> arrow function tidak memiliki <code>this</code> sendiri, jadi cocok untuk fungsi callback dan metode yang tidak membutuhkan <code>this</code>.</p>
+                    </div>
+                </section>
+                
+                <div class="progress-section">
+                    <h3>progress belajar kamu</h3>
+                    <div class="progress-bar">
+                        <div class="progress" id="learning-progress"></div>
+                    </div>
+                    <p id="progress-text">kamu sudah menyelesaikan 10% dari tutorial</p>
+                </div>
+            </main>
+            
+            <aside class="sidebar">
+                <h2>daftar materi</h2>
+                <ul class="topic-list">
+                    <li><i class="fas fa-check-circle"></i> pengenalan javascript</li>
+                    <li><i class="fas fa-check-circle"></i> variabel & tipe data</li>
+                    <li><i class="fas fa-check-circle"></i> operator</li>
+                    <li><i class="fas fa-check-circle"></i> struktur kontrol</li>
+                    <li><i class="fas fa-check-circle"></i> fungsi</li>
+                    <li><i class="fas fa-circle"></i> array & object</li>
+                    <li><i class="fas fa-circle"></i> dom manipulation</li>
+                    <li><i class="fas fa-circle"></i> event handling</li>
+                    <li><i class="fas fa-circle"></i> asynchronous js</li>
+                    <li><i class="fas fa-circle"></i> es6+ features</li>
+                    <li><i class="fas fa-circle"></i> error handling</li>
+                    <li><i class="fas fa-circle"></i> object-oriented js</li>
+                    <li><i class="fas fa-circle"></i> modern frameworks</li>
+                    <li><i class="fas fa-circle"></i> proyek akhir</li>
+                </ul>
+                
+                <h2 style="margin-top: 30px;">tips belajar</h2>
+                <div class="tip-box">
+                    <p><strong>1. praktik langsung</strong><br>jangan hanya baca, tulis kode langsung di editor.</p>
+                </div>
+                <div class="tip-box">
+                    <p><strong>2. pahami error</strong><br>error bukan musuh, tapi petunjuk untuk memperbaiki kode.</p>
+                </div>
+                <div class="tip-box">
+                    <p><strong>3. buat proyek kecil</strong><br>coba buat kalkulator, to-do list, atau game sederhana.</p>
+                </div>
+                
+                <h2 style="margin-top: 30px;">sumber belajar</h2>
+                <ul class="topic-list">
+                    <li><i class="fas fa-book"></i> mdn web docs</li>
+                    <li><i class="fas fa-laptop-code"></i> freecodecamp</li>
+                    <li><i class="fas fa-video"></i> tutorial youtube</li>
+                    <li><i class="fas fa-code"></i> codepen untuk eksperimen</li>
+                </ul>
+                
+                <div class="practice-box" style="margin-top: 30px;">
+                    <h4>tes pengetahuan</h4>
+                    <p>coba jawab pertanyaan ini:</p>
+                    <div class="exercise">
+                        <p>apa perbedaan <code>let</code>, <code>const</code>, dan <code>var</code>?</p>
+                        <button class="btn" onclick="showAnswer(2)">lihat jawaban</button>
+                        <div id="answer-2" style="display:none; margin-top:10px; padding:10px; background-color:#e8f7ef; border-radius:5px;">
+                            <p><strong>let:</strong> variabel yang bisa diubah, scope-nya block.</p>
+                            <p><strong>const:</strong> variabel yang tidak bisa diubah setelah dideklarasikan.</p>
+                            <p><strong>var:</strong> cara lama, scope-nya function, bisa dihoisting.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>belajar javascript dibuat oleh irfan Modder</p>
+            <p>didesain khusus untuk membantu kamu belajar javascript dari dasar sampai jago dan menguasai js</p>
+        </div>
+    </footer>
+
+    <script>
+       
+        function copyCode(button) {
+            const codeBox = button.closest('.code-box');
+            const code = codeBox.querySelector('code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'tersalin!';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            });
+        }
+        
+       
+        let nama = "budi";
+        let umur = 25;
+        
+        function updateVariable(variable, value) {
+            if (variable === 'nama') {
+                nama = value;
+            } else if (variable === 'umur') {
+                umur = value;
+            }
+            
+            
+            document.getElementById('var-code').innerHTML = `let nama = "${nama}";\nlet umur = ${umur};\nlet salam = "halo " + nama + ", umur kamu " + umur;`;
+            
+            
+            document.getElementById('var-output').textContent = `halo ${nama}, umur kamu ${umur}`;
+        }
+        
+     
+        function showAnswer(id) {
+            const answer = document.getElementById(`answer-${id}`);
+            if (answer.style.display === "none") {
+                answer.style.display = "block";
+            } else {
+                answer.style.display = "none";
+            }
+        }
+        
+       
+        const loopRange = document.getElementById('loop-range');
+        const loopValue = document.getElementById('loop-value');
+        
+        loopRange.addEventListener('input', function() {
+            loopValue.textContent = this.value;
+        });
+        
+        function runLoop() {
+            const count = parseInt(loopRange.value);
+            let output = "";
+            
+            for (let i = 1; i <= count; i++) {
+                output += `perulangan ke-${i}`;
+                if (i < count) output += "\n";
+            }
+            
+            document.getElementById('loop-output').textContent = output;
+        }
+        
+        
+        function updateProgress() {
+            const topics = document.querySelectorAll('.topic-list li');
+            let completed = 0;
+            
+            topics.forEach(topic => {
+                if (topic.querySelector('.fa-check-circle')) {
+                    completed++;
+                }
+            });
+            
+            const progress = (completed / topics.length) * 100;
+            const progressBar = document.getElementById('learning-progress');
+            const progressText = document.getElementById('progress-text');
+            
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `kamu sudah menyelesaikan ${Math.round(progress)}% dari tutorial`;
+        }
+        
+      
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            
+           
+            const sections = document.querySelectorAll('section');
+            const observerOptions = {
+                threshold: 0.5
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.id;
+                        const topicItems = document.querySelectorAll('.topic-list li');
+                        
+                        
+                        topicItems.forEach(item => {
+                            const text = item.textContent.toLowerCase();
+                            if (
+                                (sectionId === 'pengenalan' && text.includes('pengenalan')) ||
+                                (sectionId === 'dasar' && (text.includes('variabel') || text.includes('operator'))) ||
+                                (sectionId === 'kontrol' && text.includes('struktur')) ||
+                                (sectionId === 'fungsi' && text.includes('fungsi'))
+                            ) {
+                                const icon = item.querySelector('i');
+                                if (icon && icon.classList.contains('fa-circle')) {
+                                    icon.classList.remove('fa-circle');
+                                    icon.classList.add('fa-check-circle');
+                                    updateProgress();
+                                }
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+        
+        
+        console.log("selamat belajar javascript ya semangat bro");
+        
+       
+        const angka = [1, 2, 3, 4, 5];
+        const angkaDikaliDua = angka.map(angka => angka * 2);
+        console.log("array asli:", angka);
+        console.log("setelah dikali dua:", angkaDikaliDua);
+    </script>
+</body>
+  </html>
